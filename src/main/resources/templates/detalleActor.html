@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Actor - CineData</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #121212; color: #ffffff; }
+        .card-custom { background-color: #1e1e1e; border: 1px solid #d4af37; border-radius: 12px; }
+        .actor-img { max-height: 280px; object-fit: cover; border-radius: 8px; border: 2px solid #d4af37; }
+        .label-gold { color: #d4af37; font-weight: 600; }
+        .text-value { color: #f8f9fa; font-weight: normal; }
+    </style>
+</head>
+<body>
+<div class="container mt-5" style="max-width: 550px;">
+    <div class="card card-custom shadow-lg text-center p-4">
+
+        <!-- Imagen dinámica servida desde /static/fotos/ -->
+        <div class="mb-3">
+            <img th:src="@{/fotos/{nombreImagen}(nombreImagen=${actor.foto})}"
+                 th:alt="${actor.nombre}"
+                 class="img-fluid actor-img shadow-sm"
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/300x350?text=Sin+Imagen';">
+        </div>
+
+        <h2 class="text-warning fw-bold mb-4" th:text="${actor.nombre}">Nombre del Actor</h2>
+
+        <div class="text-start fs-5 lh-lg px-3">
+            <p><span class="label-gold">ID:</span> <span class="text-value" th:text="${actor.id_actor}">1</span></p>
+            <p><span class="label-gold">Nacionalidad:</span> <span class="text-value" th:text="${actor.nacionalidad}">Estados Unidos</span></p>
+            <p><span class="label-gold">Edad:</span> <span class="text-value" th:text="${actor.edad}">80</span> <span class="text-value">años</span></p>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex justify-content-around">
+            <a href="/actores" class="btn btn-outline-light">Volver al listado</a>
+            <a th:href="@{/actores/editar/{id}(id=${actor.id_actor})}" class="btn btn-warning fw-bold">Editar Actor</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

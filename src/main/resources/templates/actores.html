@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Actores - CineData</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #181818; color: #e0e0e0; }
+        .table-custom { background-color: #242424; border-radius: 10px; overflow: hidden; }
+        .table-custom th { background-color: #d4af37; color: #121212; font-weight: bold; }
+        .btn-gold { background-color: #d4af37; color: #121212; font-weight: 600; }
+        .btn-gold:hover { background-color: #b38f2a; color: #000; }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-warning fw-bold">Catálogo de Actores</h1>
+        <a href="/actores/nuevo" class="btn btn-gold">+ Añadir Nuevo Actor</a>
+    </div>
+
+    <div th:if="${actores.size() > 0}" class="table-responsive">
+        <table class="table table-dark table-hover align-middle shadow-lg table-custom">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Nacionalidad</th>
+                <th>Edad</th>
+                <th>Foto</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="actor: ${actores}">
+                <td th:text="${actor.id_actor}">1</td>
+                <td class="fw-bold" th:text="${actor.nombre}">Robert De Niro</td>
+                <td th:text="${actor.nacionalidad}">Estados Unidos</td>
+                <td th:text="${actor.edad}">80</td>
+                <td th:text="${actor.foto}">2.jpg</td>
+                <td class="text-center">
+                    <a th:href="@{/actor/{id}(id=${actor.id_actor})}" class="btn btn-info btn-sm me-1">Detalles</a>
+                    <a th:href="@{/actores/editar/{id}(id=${actor.id_actor})}" class="btn btn-warning btn-sm me-1">Editar</a>
+                    <a th:href="@{/actores/borrar/{id}(id=${actor.id_actor})}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Estás seguro de borrar este actor?')">Borrar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:unless="${actores.size() > 0}" class="alert alert-warning text-center shadow">
+        No se han encontrado actores registrados en el sistema.
+    </div>
+
+    <div class="text-start mt-4">
+        <a href="/" class="btn btn-outline-secondary">← Volver al Inicio</a>
+    </div>
+</div>
+</body>
+</html>

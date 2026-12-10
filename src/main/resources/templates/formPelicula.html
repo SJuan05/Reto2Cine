@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <!--
+      @author [Aarón García Juan]
+      Entidad: Películas
+    -->
+    <style>
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(circle at top center, #001a33 0%, #050505 80%);
+            color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .theatrical-card {
+            background: linear-gradient(145deg, #141414, #0a0a0a);
+            border: 1px solid #4da6ff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 20px rgba(77, 166, 255, 0.15);
+            border-radius: 12px;
+        }
+        .theatrical-title {
+            font-family: 'Playfair Display', serif;
+            color: #4da6ff;
+        }
+        .form-label {
+            color: #4da6ff;
+            font-variant: small-caps;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .form-control {
+            background-color: #050505;
+            border: 1px solid rgba(77, 166, 255, 0.4);
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #050505;
+            border-color: #4da6ff;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(77, 166, 255, 0.3);
+        }
+        .btn-theatrical {
+            background-color: transparent;
+            color: #4da6ff;
+            border: 1px solid #4da6ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-theatrical:hover {
+            background-color: #4da6ff;
+            color: #050505;
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+        }
+        .btn-theatrical-light {
+            border-color: #6c757d;
+            color: #adb5bd;
+        }
+        .btn-theatrical-light:hover {
+            background-color: #6c757d;
+            color: #fff;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center py-5">
+<div class="container" style="max-width: 600px;">
+    <div class="theatrical-card p-4 p-md-5">
+        <h2 class="theatrical-title text-center mb-4" th:text="${titulo}"></h2>
+
+        <form th:action="@{/peliculas/guardar}" th:object="${pelicula}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label class="form-label">Título:</label>
+                <input type="text" class="form-control" th:field="*{titulo}" placeholder="Ej: Interstellar" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Director:</label>
+                <input type="text" class="form-control" th:field="*{director}" placeholder="Ej: Christopher Nolan" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Duración (minutos):</label>
+                <input type="number" class="form-control" th:field="*{duracion}" placeholder="Ej: 169" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Puntuación:</label>
+                <input type="number" step="0.1" class="form-control" th:field="*{puntuacion}" placeholder="Ej: 8.7" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Archivo de Imagen (en carpeta fotos):</label>
+                <input type="text" class="form-control" th:field="*{imagen}" placeholder="Ej: interstellar.jpg">
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/peliculas" class="btn btn-theatrical btn-theatrical-light">Cancelar</a>
+                <button type="submit" class="btn btn-theatrical">Guardar Película</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
